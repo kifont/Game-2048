@@ -1,25 +1,8 @@
 'use strict';
 
-/**
- * This class represents the game.
- * Now it has a basic structure, that is needed for testing.
- * Feel free to add more props and methods if needed.
- */
+const SIZE_BOARD = 4;
+
 class Game {
-  /**
-   * Creates a new game instance.
-   *
-   * @param {number[][]} initialState
-   * The initial state of the board.
-   * @default
-   * [[0, 0, 0, 0],
-   *  [0, 0, 0, 0],
-   *  [0, 0, 0, 0],
-   *  [0, 0, 0, 0]]
-   *
-   * If passed, the board will be initialized with the provided
-   * initial state.
-   */
   constructor(initialState) {
     this.board = initialState
       ? this.cloneBoard(initialState)
@@ -36,7 +19,7 @@ class Game {
 
     let moved = false;
 
-    for (let row = 0; row < 4; row++) {
+    for (let row = 0; row < SIZE_BOARD; row++) {
       const newRow = this.board[row].filter((cell) => cell !== 0);
       const merged = new Array(newRow.length).fill(false);
 
@@ -50,7 +33,7 @@ class Game {
         }
       }
 
-      while (newRow.length < 4) {
+      while (newRow.length < SIZE_BOARD) {
         newRow.push(0);
       }
 
@@ -105,36 +88,21 @@ class Game {
     return moved;
   }
 
-  /**
-   * @returns {number}
-   */
   getScore() {
     return this.score;
   }
-  /**
-   * @returns {number[][]}
-   */
+
   getState() {
     return this.board;
   }
 
-  /**
-   * Returns the current game status.
-   *
-   * @returns {string} One of: 'idle', 'playing', 'win', 'lose'
-   *
-   * `idle` - the game has not started yet (the initial state);
-   * `playing` - the game is in progress;
-   * `win` - the game is won;
-   * `lose` - the game is lost
-   */
   getStatus() {
     if (this.status === 'idle') {
       return 'idle';
     }
 
-    for (let row = 0; row < 4; row++) {
-      for (let col = 0; col < 4; col++) {
+    for (let row = 0; row < SIZE_BOARD; row++) {
+      for (let col = 0; col < SIZE_BOARD; col++) {
         if (this.board[row][col] === 2048) {
           return 'win';
         }
@@ -150,10 +118,6 @@ class Game {
     return 'playing';
   }
 
-  /**
-   * //&& !this.canMove()
-   * Starts the game.
-   */
   start() {
     if (this.status !== 'idle') {
       return;
@@ -165,9 +129,6 @@ class Game {
     this.addRandomBox();
   }
 
-  /**
-   * Resets the game.
-   */
   restart() {
     this.board = this.createEmptyBoard();
     this.score = 0;
@@ -177,20 +138,19 @@ class Game {
     this.addRandomBox();
   }
 
-  // Add your own methods here
   cloneBoard(board) {
     return board.map((row) => [...row]);
   }
 
   createEmptyBoard() {
-    return Array.from({ length: 4 }, () => Array(4).fill(0));
+    return Array.from({ length: SIZE_BOARD }, () => Array(4).fill(0));
   }
 
   addRandomBox() {
     const emptyCells = [];
 
-    for (let row = 0; row < 4; row++) {
-      for (let col = 0; col < 4; col++) {
+    for (let row = 0; row < SIZE_BOARD; row++) {
+      for (let col = 0; col < SIZE_BOARD; col++) {
         if (this.board[row][col] === 0) {
           emptyCells.push({
             row, col,
@@ -208,16 +168,16 @@ class Game {
   }
 
   hasEmptuCellsCantMove() {
-    for (let row = 0; row < 4; row++) {
-      for (let col = 0; col < 4; col++) {
+    for (let row = 0; row < SIZE_BOARD; row++) {
+      for (let col = 0; col < SIZE_BOARD; col++) {
         if (this.board[row][col] === 0) {
           return true;
         }
       }
     }
 
-    for (let row = 0; row < 4; row++) {
-      for (let col = 0; col < 4; col++) {
+    for (let row = 0; row < SIZE_BOARD; row++) {
+      for (let col = 0; col < SIZE_BOARD; col++) {
         if (col < 3 && this.board[row][col] === this.board[row][col + 1]) {
           return true;
         }
@@ -232,8 +192,8 @@ class Game {
   }
 
   checkWin() {
-    for (let row = 0; row < 4; row++) {
-      for (let col = 0; col < 4; col++) {
+    for (let row = 0; row < SIZE_BOARD; row++) {
+      for (let col = 0; col < SIZE_BOARD; col++) {
         if (this.board[row][col] === 2048) {
           this.status = 'win';
 
